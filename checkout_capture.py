@@ -1,5 +1,10 @@
 from playwright.sync_api import sync_playwright
 
+VIEWPORTS = {
+    "desktop": {"width": 1440, "height": 900},
+    "mobile": {"width": 375, "height": 667},
+}
+
 def launch_browser():
     """Launch a Chromium browser instance."""
     playwright = sync_playwright().start()
@@ -15,23 +20,29 @@ def login(page):
 
 def add_item_to_cart(page):
     """Add the first product to the cart and go to checkout."""
-    page.click(".btn_inventory")  # clicks "Add to cart" on first item
-    page.click(".shopping_cart_link")  # opens the cart
+    page.click(".btn_inventory")
+    page.click(".shopping_cart_link")
     page.wait_for_selector(".cart_list")
-    page.click("#checkout")  # goes to checkout step 1
+    page.click("#checkout")
 
 def capture_screenshot(page, name):
     """Take a screenshot and save it in the screenshots folder."""
     page.screenshot(path=f"screenshots/{name}.png")
     print(f"Saved screenshot: {name}.png")
 
-if __name__ == "__main__":
-    playwright, browser = launch_browser()
-    page = browser.new_page()
+def run_flow_for_viewport(browser, viewport_name, viewport_size):
+    """Run the full login + checkout flow at a given screen size."""
+    page = browser.new_page(viewport=viewport_size)
     page.goto("https://www.saucedemo.com")
     login(page)
-    capture_screenshot(page, "01_product_list")
+    capture_screenshot(page, f"01_product_list_{viewport_name}")
     add_item_to_cart(page)
-    capture_screenshot(page, "02_checkout_step1")
+    capture_screenshot(page, f"02_checkout_step1_{viewport_name}")
+    page.close()
+
+if __name__ == "__main__":
+    playwright, browser = launch_browser()
+    for name, size in VIEWPORTS.items():
+        run_flow_for_viewport(browser, name, size)
     browser.close()
     playwright.stop()
