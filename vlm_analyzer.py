@@ -1,3 +1,5 @@
+from dotenv import load_dotenv
+load_dotenv()
 import os
 from openai import OpenAI
 import base64
@@ -31,4 +33,3 @@ def analyze_screenshot(image_path):
 if __name__ == "__main__":
     result = analyze_screenshot("screenshots/02_checkout_step1_mobile.png")
     print(result)
-    
