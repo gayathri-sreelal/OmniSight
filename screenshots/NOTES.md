@@ -1,0 +1,1 @@
+Screenshots captured by checkout_capture.py at desktop (1440x900) and mobile (375x667) viewports, used as input for VLM analysis.
