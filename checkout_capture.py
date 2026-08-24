@@ -27,8 +27,11 @@ def add_item_to_cart(page):
 
 def capture_screenshot(page, name):
     """Take a screenshot and save it in the screenshots folder."""
-    page.screenshot(path=f"screenshots/{name}.png")
-    print(f"Saved screenshot: {name}.png")
+    try:
+        page.screenshot(path=f"screenshots/{name}.png")
+        print(f"Saved screenshot: {name}.png")
+    except Exception as e:
+        print(f"Failed to save screenshot {name}: {e}")
 
 def run_flow_for_viewport(browser, viewport_name, viewport_size):
     """Run the full login + checkout flow at a given screen size."""
