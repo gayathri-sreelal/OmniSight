@@ -1,3 +1,5 @@
+# OmniSight - Headless Navigator Module
+# Captures responsive screenshots for downstream VLM visual bug analysis
 from playwright.sync_api import sync_playwright
 
 VIEWPORTS = {
