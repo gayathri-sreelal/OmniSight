@@ -28,8 +28,18 @@ def save_analysis(image_name, analysis_text):
         f.write(analysis_text)
     print(f"Saved report: {report_path}")
 
+def analyze_all_screenshots():
+    """Run analysis on every screenshot in the screenshots folder."""
+    screenshot_files = [f for f in os.listdir("screenshots") if f.endswith(".png")]
+    print(f"Found {len(screenshot_files)} screenshots to analyze.\n")
+
+    for filename in screenshot_files:
+        image_name = filename.replace(".png", "")
+        image_path = f"screenshots/{filename}"
+        print(f"Analyzing {filename}...")
+        result = analyze_screenshot(image_path)
+        save_analysis(image_name, result)
+        print(f"Done with {filename}.\n")
+
 if __name__ == "__main__":
-    image_name = "02_checkout_step1_mobile"
-    result = analyze_screenshot(f"screenshots/{image_name}.png")
-    print(result)
-    save_analysis(image_name, result)
+    analyze_all_screenshots()
