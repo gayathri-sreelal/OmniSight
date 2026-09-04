@@ -3,3 +3,6 @@ fastapi
 uvicorn
 openai
 python-dotenv
+ollama
+streamlit
+PyGithub
